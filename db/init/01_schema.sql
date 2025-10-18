@@ -1,0 +1,28 @@
+
+-- SCHEMA
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(120) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  rol VARCHAR(50) DEFAULT 'developer'
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS proyectos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  descripcion TEXT,
+  estado VARCHAR(50) DEFAULT 'activo',
+  fecha_inicio DATE NULL,
+  fecha_fin DATE NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS asignaciones (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  id_usuario INT NOT NULL,
+  id_proyecto INT NOT NULL,
+  rol VARCHAR(60) NOT NULL,
+  horas_semana INT DEFAULT 20,
+  CONSTRAINT fk_asig_user FOREIGN KEY (id_usuario) REFERENCES usuarios(id) ON DELETE CASCADE,
+  CONSTRAINT fk_asig_proj FOREIGN KEY (id_proyecto) REFERENCES proyectos(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
